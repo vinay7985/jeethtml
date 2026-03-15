@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JEET School – Transform Your School Into a JEE/NEET Powerhouse</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:#F5F0FF;color:#1A0A40;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#2D0A6B}
+::-webkit-scrollbar-thumb{background:#6B21E8;border-radius:3px}
+:root{
+  --pd:#2D0A6B; --pm:#4A1AB0; --pb:#6B21E8; --pl:#A78BFA;
+  --gold:#F5A623; --goldd:#C97B00;
+  --off:#F5F0FF; --td:#1A0A40; --tg:#6B7280;
+}
+
+/* UTILS */
+.container{max-width:1200px;margin:0 auto;padding:0 28px}
+.section-tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:14px}
+.tag-light{background:rgba(255,255,255,.15);color:#fff}
+.tag-dark{background:rgba(107,33,232,.1);color:var(--pb)}
+.gold-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--goldd));color:#fff;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:.5px;padding:13px 28px;border-radius:7px;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(245,166,35,.38);transition:transform .2s,box-shadow .2s}
+.gold-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(245,166,35,.55)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.from-left{transform:translateX(-52px)}
+.reveal.from-right{transform:translateX(52px)}
+.reveal.scale-in{transform:scale(.88)}
+.reveal.visible{opacity:1!important;transform:none!important}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:linear-gradient(90deg,var(--pd) 0%,var(--pm) 100%);box-shadow:0 2px 16px rgba(45,10,107,.4);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 4px 32px rgba(45,10,107,.6)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:48px;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
+nav{display:flex;align-items:center;gap:4px}
+nav a{color:rgba(255,255,255,.88);text-decoration:none;font-weight:600;font-size:.88rem;padding:6px 12px;border-radius:6px;transition:color .2s}
+nav a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--pd) 0%,var(--pb) 62%,#8B2EE8 100%);position:relative;overflow:hidden;padding:88px 0 72px}
+.hero-ring{position:absolute;right:4%;top:50%;transform:translateY(-50%);border-radius:50%;border:1.5px solid rgba(255,255,255,.08);pointer-events:none;opacity:0;animation:ringFade 1.2s ease forwards}
+@keyframes ringFade{to{opacity:.07}}
+.sparkle{position:absolute;border-radius:50%;background:#fff;pointer-events:none;animation:sparkAnim 2.5s ease-in-out infinite}
+@keyframes sparkAnim{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
+.hero-eyebrow{display:inline-block;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:7px 18px;border-radius:24px;border:1px solid rgba(255,255,255,.22);margin-bottom:24px}
+.hero h1{font-family:'Rajdhani',sans-serif;font-size:clamp(2.2rem,3.8vw,3.5rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:var(--gold)}
+.hero-sub{color:rgba(255,255,255,.8);font-size:1.04rem;line-height:1.7;max-width:460px;margin-bottom:38px}
+.hero-right{position:relative;display:flex;justify-content:center}
+.avatar-circle{width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.14),rgba(255,255,255,.03));border:2px solid rgba(255,255,255,.18);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.avatar-emoji{font-size:9.5rem;line-height:1;animation:floatY 4.5s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.badge{position:absolute;background:rgba(255,255,255,.13);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:10px 16px;color:#fff;font-size:.8rem;font-weight:700;white-space:nowrap;animation:badgeFloat 3s ease-in-out infinite}
+.badge-1{top:48px;left:-24px;animation-delay:0s}
+.badge-2{top:168px;right:-8px;animation-delay:.6s}
+.badge-3{bottom:72px;left:-36px;animation-delay:1.2s}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ABOUT */
+.about{padding:96px 0;background:#fff}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about h2{font-family:'Rajdhani',sans-serif;font-size:2.3rem;font-weight:700;color:var(--td);line-height:1.2;margin-bottom:20px}
+.about h2 span{color:var(--pb)}
+.about p{color:#555;line-height:1.78;margin-bottom:16px;font-size:.97rem}
+.outline-btn{display:inline-flex;align-items:center;gap:8px;color:var(--pb);font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid var(--pb);padding:11px 24px;border-radius:7px;transition:all .2s}
+.outline-btn:hover{background:var(--pb);color:#fff}
+.stats-grid{border-radius:22px;background:linear-gradient(135deg,var(--pd),var(--pb));padding:36px 32px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 24px 64px rgba(107,33,232,.32)}
+.stat-card{background:rgba(255,255,255,.1);border-radius:14px;padding:22px 20px;border:1px solid rgba(255,255,255,.15);transition:all .22s;cursor:default}
+.stat-card:hover{background:rgba(255,255,255,.18);transform:scale(1.03)}
+.stat-num{font-family:'Rajdhani',sans-serif;font-size:2.1rem;font-weight:700;color:var(--gold);line-height:1}
+.stat-label{color:rgba(255,255,255,.78);font-size:.83rem;margin-top:6px;line-height:1.4}
+
+/* SOLUTIONS */
+.solutions{padding:96px 0;background:linear-gradient(140deg,var(--pd) 0%,var(--pm) 55%,var(--pb) 100%);position:relative;overflow:hidden}
+.solutions::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 75% 50% at 50% 0%,rgba(255,255,255,.07),transparent);pointer-events:none}
+.sol-head{text-align:center;margin-bottom:56px;position:relative;z-index:2}
+.sol-head h2{font-family:'Rajdhani',sans-serif;font-size:2.5rem;font-weight:700;color:#fff;margin-bottom:14px}
+.sol-head p{color:rgba(255,255,255,.72);max-width:500px;margin:0 auto;line-height:1.65}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:2}
+.sol-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:22px;display:flex;align-items:flex-start;gap:16px;cursor:pointer;transition:all .25s}
+.sol-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.16);box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.sol-icon{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--goldd));display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;box-shadow:0 4px 14px rgba(245,166,35,.38)}
+.sol-content{flex:1}
+.sol-content h4{color:#fff;font-size:.96rem;font-weight:700;margin-bottom:7px;line-height:1.3}
+.sol-content p{color:rgba(255,255,255,.6);font-size:.82rem;line-height:1.58}
+.sol-arrow{color:var(--gold);font-size:1.4rem;align-self:center;flex-shrink:0;font-weight:700}
+
+/* WHY CHOOSE */
+.why{padding:96px 0;background:var(--off)}
+.why-head{text-align:center;margin-bottom:56px}
+.why-head h2{font-family:'Rajdhani',sans-serif;font-size:2.5rem;font-weight:700;color:var(--td)}
+.why-head h2 span{color:var(--pb)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:52px}
+.why-card{background:#fff;border-radius:18px;padding:30px 26px;box-shadow:0 4px 20px rgba(107,33,232,.07);border:1px solid rgba(107,33,232,.12);cursor:default;transition:all .25s}
+.why-card:hover{transform:translateY(-8px);box-shadow:0 18px 48px rgba(107,33,232,.2);border-color:rgba(107,33,232,.28)}
+.why-icon{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--pb),var(--pl));display:flex;align-items:center;justify-content:center;font-size:1.55rem;margin-bottom:18px;box-shadow:0 6px 20px rgba(107,33,232,.28)}
+.why-card h4{font-size:1rem;font-weight:700;color:var(--td);margin-bottom:10px;line-height:1.3}
+.why-card p{color:var(--tg);font-size:.87rem;line-height:1.68}
+.why-cta{text-align:center}
+
+/* CTA */
+.cta{padding:88px 0;background:linear-gradient(135deg,var(--pd) 0%,#5522CC 52%,var(--pb) 100%);position:relative;overflow:hidden}
+.cta-blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none;animation:blobPulse 7s ease-in-out infinite}
+.cta-blob-1{top:-90px;right:-90px;width:380px;height:380px}
+.cta-blob-2{bottom:-60px;left:-60px;width:280px;height:280px;animation-delay:2s}
+@keyframes blobPulse{0%,100%{transform:scale(1);opacity:.06}50%{transform:scale(1.15);opacity:.12}}
+.cta-inner{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center;position:relative;z-index:2}
+.cta h2{font-family:'Rajdhani',sans-serif;font-size:2.5rem;font-weight:700;color:#fff;margin-bottom:30px}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:34px}
+.checklist li{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.86);font-size:.93rem}
+.check-icon{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;font-size:.82rem;flex-shrink:0}
+.contact-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:34px 30px;backdrop-filter:blur(10px)}
+.contact-card h3{color:#fff;font-size:1.15rem;font-weight:700;margin-bottom:26px}
+.contact-item{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:.9rem;transition:transform .18s;cursor:default}
+.contact-item:last-child{border-bottom:none}
+.contact-item:hover{transform:translateX(5px)}
+.ci-icon{font-size:1.15rem}
+
+/* FOOTER */
+footer{background:var(--pd);padding:64px 0 28px}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo img{height:48px;width:auto;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:18px;display:block}
+.footer-brand p{color:rgba(255,255,255,.55);font-size:.88rem;line-height:1.78;margin-bottom:24px}
+.social-links{display:flex;gap:10px}
+.social-link{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:.82rem;text-decoration:none;font-weight:700;transition:all .2s}
+.social-link:hover{background:var(--gold);border-color:var(--gold);color:#fff;transform:translateY(-3px)}
+.footer-col h5{color:#fff;font-size:.9rem;font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--gold);display:inline-block}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-col ul li a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.87rem;display:flex;align-items:center;gap:6px;transition:all .2s}
+.footer-col ul li a::before{content:'›';color:var(--gold);font-weight:700}
+.footer-col ul li a:hover{color:var(--gold);padding-left:4px}
+.footer-bottom{padding-top:26px;display:flex;align-items:center;justify-content:space-between}
+.footer-bottom p{color:rgba(255,255,255,.38);font-size:.82rem}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-inner,.about-inner,.cta-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .sol-grid,.why-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="main-header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <img src="logo.jpeg" alt="JEET School"/>
+    </a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#institutional-model">Institutional Model</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="gold-btn">Book Consultation</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-ring" style="width:360px;height:360px;animation-delay:.1s"></div>
+  <div class="hero-ring" style="width:560px;height:560px;animation-delay:.25s"></div>
+  <div class="hero-ring" style="width:760px;height:760px;animation-delay:.4s"></div>
+  <div class="sparkle" style="top:16%;left:7%;width:6px;height:6px;animation-delay:.3s"></div>
+  <div class="sparkle" style="top:68%;left:20%;width:4px;height:4px;animation-delay:1.3s"></div>
+  <div class="sparkle" style="top:32%;left:52%;width:7px;height:7px;animation-delay:.8s"></div>
+  <div class="sparkle" style="top:80%;left:70%;width:5px;height:5px;animation-delay:2.1s"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow reveal">🏆 #1 Institutional Partnership Model</div>
+        <h1 class="reveal" style="transition-delay:.12s">
+          Transform Your School<br>
+          Into a <span>JEE/NEET</span><br>
+          Powerhouse
+        </h1>
+        <p class="hero-sub reveal" style="transition-delay:.24s">
+          With a Structured Academic &amp; Digital Infrastructure Model that empowers schools to become competitive centers of excellence.
+        </p>
+        <div class="reveal" style="transition-delay:.36s">
+          <a href="#contact" class="gold-btn">Request Institutional Consultation ›</a>
+        </div>
+      </div>
+      <div class="hero-right reveal from-right" style="transition-delay:.2s">
+        <div class="avatar-circle">
+          <div class="avatar-emoji">🧑‍💼</div>
+        </div>
+        <div class="badge badge-1">🎯 10,000+ Students</div>
+        <div class="badge badge-2">🏫 200+ Schools</div>
+        <div class="badge badge-3">⭐ 95% Success Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="reveal from-left">
+        <div class="section-tag tag-dark">About Us</div>
+        <h2>About The <span>JEET</span> Institutional Model</h2>
+        <p>JEET provides a complete academic and digital infrastructure solution that empowers educational institutions to become competitive centers of excellence across India.</p>
+        <p>Our structured approach combines proven academic methodologies, cutting-edge digital tools, and dedicated faculty support to deliver consistent, measurable results for every partner institution.</p>
+        <a href="#solutions" class="outline-btn">Learn More ›</a>
+      </div>
+      <div class="stats-grid reveal from-right" style="transition-delay:.1s">
+        <div class="stat-card">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Partner Schools Across India</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10,000+</div>
+          <div class="stat-label">Students Enrolled Annually</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">95%</div>
+          <div class="stat-label">JEE/NEET Selection Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Years of Academic Excellence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions" id="solutions">
+  <div class="container">
+    <div class="sol-head reveal">
+      <div class="section-tag tag-light">Our Solutions</div>
+      <h2>The JEET Institutional Model</h2>
+      <p>Comprehensive solutions designed to transform every aspect of your school's academic ecosystem.</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card reveal" style="transition-delay:.04s"><div class="sol-icon">📚</div><div class="sol-content"><h4>Complete Study Material &amp; Academic System</h4><p>Curated JEE/NEET study material, question banks, and structured academic planning for every grade level.</p></div><div class="sol-arrow">›</div></div>
+      <div class="sol-card reveal" style="transition-delay:.08s"><div class="sol-icon">📝</div><div class="sol-content"><h4>All India Test Series &amp; OMR Checking System</h4><p>Regular mock tests benchmarked against top institutions with automated OMR evaluation.</p></div><div class="sol-arrow">›</div></div>
+      <div class="sol-card reveal" style="transition-delay:.12s"><div class="sol-icon">👨‍🏫</div><div class="sol-content"><h4>Faculty Providing &amp; Training Service</h4><p>Experienced JEE/NEET faculty placement and continuous professional development training programs.</p></div><div class="sol-arrow">›</div></div>
+      <div class="sol-card reveal" style="transition-delay:.16s"><div class="sol-icon">🖥️</div><div class="sol-content"><h4>Digital Classroom Setup (Smart Class with Recording)</h4><p>State-of-the-art smart classrooms with lecture recording, live streaming, and interactive tools.</p></div><div class="sol-arrow">›</div></div>
+      <div class="sol-card reveal" style="transition-delay:.20s"><div class="sol-icon">🌐</div><div class="sol-content"><h4>Professional School Website Development</h4><p>Custom, SEO-optimized school websites with admission portals and student dashboards.</p></div><div class="sol-arrow">›</div></div>
+      <div class="sol-card reveal" style="transition-delay:.24s"><div class="sol-icon">📱</div><div class="sol-content"><h4>Mobile App for Students &amp; Parents</h4><p>Dedicated apps for real-time attendance, performance reports, fee management, and communication.</p></div><div class="sol-arrow">›</div></div>
+      <div class="sol-card reveal" style="transition-delay:.28s"><div class="sol-icon">🏆</div><div class="sol-content"><h4>Institutional Growth &amp; Branding Service</h4><p>Strategic marketing, branding, and digital presence management to attract quality students.</p></div><div class="sol-arrow">›</div></div>
+      <div class="sol-card reveal" style="transition-delay:.32s"><div class="sol-icon">📊</div><div class="sol-content"><h4>Academic Monitoring &amp; Infrastructure Optimisation</h4><p>Data-driven analytics and regular audits to ensure consistent academic performance improvement.</p></div><div class="sol-arrow">›</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="why" id="institutional-model">
+  <div class="container">
+    <div class="why-head reveal">
+      <div class="section-tag tag-dark">Why Us</div>
+      <h2>Why Choose <span>JEET</span> School?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal scale-in" style="transition-delay:.05s"><div class="why-icon">🎯</div><h4>Proven Academic Expertise</h4><p>15+ years of domain expertise in JEE/NEET coaching with a track record of consistent top results across partner institutions.</p></div>
+      <div class="why-card reveal scale-in" style="transition-delay:.1s"><div class="why-icon">💻</div><h4>Cutting-Edge Digital Infrastructure</h4><p>End-to-end digital transformation — from smart classrooms to AI-powered student performance analytics.</p></div>
+      <div class="why-card reveal scale-in" style="transition-delay:.15s"><div class="why-icon">👩‍🏫</div><h4>Comprehensive Faculty Pool</h4><p>Access to a network of 500+ trained, verified JEE/NEET subject experts available for placement and training.</p></div>
+      <div class="why-card reveal scale-in" style="transition-delay:.2s"><div class="why-icon">🔧</div><h4>Academic System (Special Magic Tests)</h4><p>Proprietary adaptive testing algorithms that identify and address individual student knowledge gaps in real time.</p></div>
+      <div class="why-card reveal scale-in" style="transition-delay:.25s"><div class="why-icon">📈</div><h4>Institutional Marketing Growth System</h4><p>360° marketing strategies — digital campaigns, brand building, lead generation — tailored for institutions.</p></div>
+      <div class="why-card reveal scale-in" style="transition-delay:.3s"><div class="why-icon">📲</div><h4>Website Development &amp; Student App</h4><p>Custom web and mobile solutions that strengthen your school's digital presence and parent-student engagement.</p></div>
+    </div>
+    <div class="why-cta reveal"><a href="#contact" class="gold-btn">Request Consultation ›</a></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta" id="contact">
+  <div class="cta-blob cta-blob-1"></div>
+  <div class="cta-blob cta-blob-2"></div>
+  <div class="container">
+    <div class="cta-inner">
+      <div class="reveal from-left">
+        <div class="section-tag tag-light">Get Started</div>
+        <h2>Ready To Transform Your School?</h2>
+        <a href="tel:+919820021320" class="gold-btn">Schedule Consultation ›</a>
+        <ul class="checklist">
+          <li><span class="check-icon">✓</span> Complete digital infrastructure setup with training &amp; onboarding</li>
+          <li><span class="check-icon">✓</span> Structured academic digital content and presentation material</li>
+          <li><span class="check-icon">✓</span> Dedicated relationship manager for ongoing support</li>
+          <li><span class="check-icon">✓</span> Transparent performance reporting delivered every month</li>
+        </ul>
+      </div>
+      <div class="contact-card reveal from-right" style="transition-delay:.12s">
+        <h3>📞 Contact Us</h3>
+        <div class="contact-item"><span class="ci-icon">📱</span><span>+91-98200-21320</span></div>
+        <div class="contact-item"><span class="ci-icon">✉️</span><span>info@jeetschool.com</span></div>
+        <div class="contact-item"><span class="ci-icon">🌐</span><span>www.jeetschool.com</span></div>
+        <div class="contact-item"><span class="ci-icon">📍</span><span>Pan India Operations</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand reveal">
+        <div class="footer-logo"><img src="logo.jpeg" alt="JEET School"/></div>
+        <p>Building Future-Ready learners with Structured Academic Classrooms and Digital Excellence Programs.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">yt</a>
+          <a href="#" class="social-link">ig</a>
+          <a href="#" class="social-link">tw</a>
+        </div>
+      </div>
+      <div class="footer-col reveal" style="transition-delay:.1s">
+        <h5>Academics</h5>
+        <ul>
+          <li><a href="#">Platform</a></li>
+          <li><a href="#">Entrance Services</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Admissions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal" style="transition-delay:.2s">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Top Test Series</a></li>
+          <li><a href="#">Finest Resources</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal" style="transition-delay:.3s">
+        <h5>Expertise</h5>
+        <ul>
+          <li><a href="#">Internet Scholarships</a></li>
+          <li><a href="#">Evening Services</a></li>
+          <li><a href="#">Resilience &amp; Commitment</a></li>
+          <li><a href="#">Market Test App</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 JEET School. All rights reserved.</p>
+      <p>Empowering institutions. Transforming futures.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Sticky header shadow
+const hdr = document.getElementById('main-header');
+window.addEventListener('scroll', () => {
+  hdr.classList.toggle('scrolled', window.scrollY > 24);
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+// Trigger hero on load immediately
+window.addEventListener('load', () => {
+  document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 80 + i * 130);
+  });
+});
+</script>
+</body>
+</html>
